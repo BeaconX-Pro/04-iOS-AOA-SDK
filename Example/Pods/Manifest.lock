@@ -2,97 +2,89 @@ PODS:
   - CircleProgressBar (0.32)
   - CTMediator (48)
   - HHTransition (3.1.2)
-  - iOSDFULibrary (4.13.0):
-    - ZIPFoundation (= 0.9.11)
   - libxlsxwriter (1.1.9)
   - Masonry (1.1.0)
   - MJRefresh (3.7.9)
   - MKBaseBleModule (1.1.4)
-  - MKBaseModuleLibrary (2.2.6):
+  - MKBaseModuleLibrary (2.2.8):
     - Masonry (~> 1.1)
-    - MKBaseModuleLibrary/Base (= 2.2.6)
-    - MKBaseModuleLibrary/Category (= 2.2.6)
-    - MKBaseModuleLibrary/Defines (= 2.2.6)
-    - MKBaseModuleLibrary/Tools (= 2.2.6)
+    - MKBaseModuleLibrary/Base (= 2.2.8)
+    - MKBaseModuleLibrary/Category (= 2.2.8)
+    - MKBaseModuleLibrary/Defines (= 2.2.8)
+    - MKBaseModuleLibrary/Tools (= 2.2.8)
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Base (2.2.6):
+  - MKBaseModuleLibrary/Base (2.2.8):
     - Masonry (~> 1.1)
-    - MKBaseModuleLibrary/Base/Controller (= 2.2.6)
-    - MKBaseModuleLibrary/Base/MKBaseCell (= 2.2.6)
-    - MKBaseModuleLibrary/Base/NavigationController (= 2.2.6)
-    - MKBaseModuleLibrary/Base/View (= 2.2.6)
+    - MKBaseModuleLibrary/Base/Controller (= 2.2.8)
+    - MKBaseModuleLibrary/Base/MKBaseCell (= 2.2.8)
+    - MKBaseModuleLibrary/Base/NavigationController (= 2.2.8)
+    - MKBaseModuleLibrary/Base/View (= 2.2.8)
     - MKBaseModuleLibrary/Category
     - MKBaseModuleLibrary/Defines
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Base/Controller (2.2.6):
+  - MKBaseModuleLibrary/Base/Controller (2.2.8):
     - Masonry (~> 1.1)
+    - MKBaseModuleLibrary/Base/View/NavigationBar
     - MKBaseModuleLibrary/Category
     - MKBaseModuleLibrary/Defines
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Base/MKBaseCell (2.2.6):
-    - Masonry (~> 1.1)
-    - MKBaseModuleLibrary/Category
-    - MKBaseModuleLibrary/Defines
-    - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Base/NavigationController (2.2.6):
+  - MKBaseModuleLibrary/Base/MKBaseCell (2.2.8):
     - Masonry (~> 1.1)
     - MKBaseModuleLibrary/Category
     - MKBaseModuleLibrary/Defines
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Base/View (2.2.6):
-    - Masonry (~> 1.1)
-    - MKBaseModuleLibrary/Base/View/CollectionView (= 2.2.6)
-    - MKBaseModuleLibrary/Base/View/TableView (= 2.2.6)
-    - MKBaseModuleLibrary/Category
-    - MKBaseModuleLibrary/Defines
-    - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Base/View/CollectionView (2.2.6):
+  - MKBaseModuleLibrary/Base/NavigationController (2.2.8):
     - Masonry (~> 1.1)
     - MKBaseModuleLibrary/Category
     - MKBaseModuleLibrary/Defines
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Base/View/TableView (2.2.6):
+  - MKBaseModuleLibrary/Base/View (2.2.8):
+    - Masonry (~> 1.1)
+    - MKBaseModuleLibrary/Base/View/CollectionView (= 2.2.8)
+    - MKBaseModuleLibrary/Base/View/NavigationBar (= 2.2.8)
+    - MKBaseModuleLibrary/Base/View/TableView (= 2.2.8)
+    - MKBaseModuleLibrary/Category
+    - MKBaseModuleLibrary/Defines
+    - Toast (~> 4.1)
+  - MKBaseModuleLibrary/Base/View/CollectionView (2.2.8):
     - Masonry (~> 1.1)
     - MKBaseModuleLibrary/Category
     - MKBaseModuleLibrary/Defines
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Category (2.2.6):
+  - MKBaseModuleLibrary/Base/View/NavigationBar (2.2.8):
+    - Masonry (~> 1.1)
+    - MKBaseModuleLibrary/Category
+    - MKBaseModuleLibrary/Defines
+    - Toast (~> 4.1)
+  - MKBaseModuleLibrary/Base/View/TableView (2.2.8):
+    - Masonry (~> 1.1)
+    - MKBaseModuleLibrary/Category
+    - MKBaseModuleLibrary/Defines
+    - Toast (~> 4.1)
+  - MKBaseModuleLibrary/Category (2.2.8):
     - Masonry (~> 1.1)
     - MKBaseModuleLibrary/Defines
     - MKBaseModuleLibrary/Tools/MKClassInfo
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Defines (2.2.6):
+  - MKBaseModuleLibrary/Defines (2.2.8):
     - Masonry (~> 1.1)
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Tools (2.2.6):
+  - MKBaseModuleLibrary/Tools (2.2.8):
     - Masonry (~> 1.1)
     - MKBaseModuleLibrary/Defines
-    - MKBaseModuleLibrary/Tools/MKClassInfo (= 2.2.6)
-    - MKBaseModuleLibrary/Tools/MKExcelManager (= 2.2.6)
+    - MKBaseModuleLibrary/Tools/MKClassInfo (= 2.2.8)
+    - MKBaseModuleLibrary/Tools/MKExcelManager (= 2.2.8)
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Tools/MKClassInfo (2.2.6):
+  - MKBaseModuleLibrary/Tools/MKClassInfo (2.2.8):
     - Masonry (~> 1.1)
     - MKBaseModuleLibrary/Defines
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
-  - MKBaseModuleLibrary/Tools/MKExcelManager (2.2.6):
+  - MKBaseModuleLibrary/Tools/MKExcelManager (2.2.8):
     - libxlsxwriter (~> 1.1.7)
     - Masonry (~> 1.1)
     - MKBaseModuleLibrary/Defines
     - SSZipArchive (~> 2.4.0)
     - Toast (~> 4.1)
-    - WRNavigationBar (~> 1.4)
   - MKBeaconXCustomUI (1.0.10):
     - MKBaseModuleLibrary
     - MKBeaconXCustomUI/Defines (= 1.0.10)
@@ -253,52 +245,20 @@ PODS:
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
-  - MKBeaconXProACTag (0.1.0):
-    - MKBeaconXProACTag/ConnectManager (= 0.1.0)
-    - MKBeaconXProACTag/CTMediator (= 0.1.0)
-    - MKBeaconXProACTag/Functions (= 0.1.0)
-    - MKBeaconXProACTag/SDK (= 0.1.0)
-    - MKBeaconXProACTag/Target (= 0.1.0)
-  - MKBeaconXProACTag/ConnectManager (0.1.0):
+  - MKBeaconXProACTag (0.1.1):
+    - MKBeaconXProACTag/ConnectManager (= 0.1.1)
+    - MKBeaconXProACTag/CTMediator (= 0.1.1)
+    - MKBeaconXProACTag/Functions (= 0.1.1)
+    - MKBeaconXProACTag/SDK (= 0.1.1)
+    - MKBeaconXProACTag/Target (= 0.1.1)
+  - MKBeaconXProACTag/ConnectManager (0.1.1):
     - MKBaseModuleLibrary
     - MKBeaconXProACTag/SDK
-  - MKBeaconXProACTag/CTMediator (0.1.0):
+  - MKBeaconXProACTag/CTMediator (0.1.1):
     - CTMediator
     - MKBaseModuleLibrary
-  - MKBeaconXProACTag/Functions (0.1.0):
+  - MKBeaconXProACTag/Functions (0.1.1):
     - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/AboutPage (= 0.1.0)
-    - MKBeaconXProACTag/Functions/AccelerationPage (= 0.1.0)
-    - MKBeaconXProACTag/Functions/DeviceInfoPage (= 0.1.0)
-    - MKBeaconXProACTag/Functions/PowerConfigPage (= 0.1.0)
-    - MKBeaconXProACTag/Functions/QuickSwitchPage (= 0.1.0)
-    - MKBeaconXProACTag/Functions/ScanPage (= 0.1.0)
-    - MKBeaconXProACTag/Functions/SettingPage (= 0.1.0)
-    - MKBeaconXProACTag/Functions/SlotConfigPage (= 0.1.0)
-    - MKBeaconXProACTag/Functions/TabBarPage (= 0.1.0)
-    - MKBeaconXProACTag/Functions/UpdatePage (= 0.1.0)
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/AboutPage (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/AboutPage/Controller (= 0.1.0)
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/AboutPage/Controller (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
     - MKBaseModuleLibrary
     - MKBeaconXCustomUI
     - MKBeaconXProACTag/ConnectManager
@@ -306,366 +266,10 @@ PODS:
     - MKBeaconXProACTag/SDK
     - MKCustomUIModule
     - MLInputDodger
-  - MKBeaconXProACTag/Functions/AccelerationPage (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/AccelerationPage/Controller (= 0.1.0)
-    - MKBeaconXProACTag/Functions/AccelerationPage/Model (= 0.1.0)
-    - MKBeaconXProACTag/Functions/AccelerationPage/View (= 0.1.0)
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/AccelerationPage/Controller (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/AccelerationPage/Model
-    - MKBeaconXProACTag/Functions/AccelerationPage/View
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/AccelerationPage/Model (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/AccelerationPage/View (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/DeviceInfoPage (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/DeviceInfoPage/Controller (= 0.1.0)
-    - MKBeaconXProACTag/Functions/DeviceInfoPage/Model (= 0.1.0)
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/DeviceInfoPage/Controller (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/DeviceInfoPage/Model
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/DeviceInfoPage/Model (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/PowerConfigPage (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/PowerConfigPage/Controller (= 0.1.0)
-    - MKBeaconXProACTag/Functions/PowerConfigPage/Model (= 0.1.0)
-    - MKBeaconXProACTag/Functions/PowerConfigPage/View (= 0.1.0)
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/PowerConfigPage/Controller (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/PowerConfigPage/Model
-    - MKBeaconXProACTag/Functions/PowerConfigPage/View
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/PowerConfigPage/Model (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/PowerConfigPage/View (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/QuickSwitchPage (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/QuickSwitchPage/Controller (= 0.1.0)
-    - MKBeaconXProACTag/Functions/QuickSwitchPage/Model (= 0.1.0)
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/QuickSwitchPage/Controller (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/QuickSwitchPage/Model
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/QuickSwitchPage/Model (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/ScanPage (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/ScanPage/Adopter (= 0.1.0)
-    - MKBeaconXProACTag/Functions/ScanPage/Controller (= 0.1.0)
-    - MKBeaconXProACTag/Functions/ScanPage/Model (= 0.1.0)
-    - MKBeaconXProACTag/Functions/ScanPage/View (= 0.1.0)
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/ScanPage/Adopter (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/ScanPage/Model
-    - MKBeaconXProACTag/Functions/ScanPage/View
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/ScanPage/Controller (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/AboutPage/Controller
-    - MKBeaconXProACTag/Functions/ScanPage/Adopter
-    - MKBeaconXProACTag/Functions/ScanPage/Model
-    - MKBeaconXProACTag/Functions/ScanPage/View
-    - MKBeaconXProACTag/Functions/TabBarPage/Controller
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/ScanPage/Model (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/ScanPage/View (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/ScanPage/Model
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/SettingPage (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/SettingPage/Controller (= 0.1.0)
-    - MKBeaconXProACTag/Functions/SettingPage/Model (= 0.1.0)
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/SettingPage/Controller (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/AccelerationPage/Controller
-    - MKBeaconXProACTag/Functions/PowerConfigPage/Controller
-    - MKBeaconXProACTag/Functions/QuickSwitchPage/Controller
-    - MKBeaconXProACTag/Functions/SettingPage/Model
-    - MKBeaconXProACTag/Functions/UpdatePage/Controller
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/SettingPage/Model (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/SlotConfigPage (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/SlotConfigPage/Controller (= 0.1.0)
-    - MKBeaconXProACTag/Functions/SlotConfigPage/Model (= 0.1.0)
-    - MKBeaconXProACTag/Functions/SlotConfigPage/View (= 0.1.0)
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/SlotConfigPage/Controller (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/SlotConfigPage/Model
-    - MKBeaconXProACTag/Functions/SlotConfigPage/View
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/SlotConfigPage/Model (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/SlotConfigPage/View (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/TabBarPage (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/TabBarPage/Controller (= 0.1.0)
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/TabBarPage/Controller (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/DeviceInfoPage/Controller
-    - MKBeaconXProACTag/Functions/SettingPage/Controller
-    - MKBeaconXProACTag/Functions/SlotConfigPage/Controller
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/UpdatePage (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/UpdatePage/Controller (= 0.1.0)
-    - MKBeaconXProACTag/Functions/UpdatePage/Model (= 0.1.0)
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/UpdatePage/Controller (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/Functions/UpdatePage/Model
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/Functions/UpdatePage/Model (0.1.0):
-    - HHTransition
-    - iOSDFULibrary (= 4.13.0)
-    - MKBaseModuleLibrary
-    - MKBeaconXCustomUI
-    - MKBeaconXProACTag/ConnectManager
-    - MKBeaconXProACTag/CTMediator
-    - MKBeaconXProACTag/SDK
-    - MKCustomUIModule
-    - MLInputDodger
-  - MKBeaconXProACTag/SDK (0.1.0):
+    - NordicDFU (= 4.16.0)
+  - MKBeaconXProACTag/SDK (0.1.1):
     - MKBaseBleModule
-  - MKBeaconXProACTag/Target (0.1.0):
+  - MKBeaconXProACTag/Target (0.1.1):
     - MKBeaconXProACTag/Functions
   - MKCustomUIModule (2.1.10):
     - CircleProgressBar (~> 0.2)
@@ -1024,10 +628,11 @@ PODS:
     - MKBaseModuleLibrary
     - MKCustomUIModule/View/MKTextField
   - MLInputDodger (1.5.2)
+  - NordicDFU (4.16.0):
+    - ZIPFoundation (= 0.9.19)
   - SSZipArchive (2.4.3)
   - Toast (4.1.1)
-  - WRNavigationBar (1.4.0)
-  - ZIPFoundation (0.9.11)
+  - ZIPFoundation (0.9.19)
 
 DEPENDENCIES:
   - MKBeaconXProACTag (from `../`)
@@ -1037,7 +642,6 @@ SPEC REPOS:
     - CircleProgressBar
     - CTMediator
     - HHTransition
-    - iOSDFULibrary
     - libxlsxwriter
     - Masonry
     - MJRefresh
@@ -1046,9 +650,9 @@ SPEC REPOS:
     - MKBeaconXCustomUI
     - MKCustomUIModule
     - MLInputDodger
+    - NordicDFU
     - SSZipArchive
     - Toast
-    - WRNavigationBar
     - ZIPFoundation
 
 EXTERNAL SOURCES:
@@ -1059,20 +663,19 @@ SPEC CHECKSUMS:
   CircleProgressBar: 3920079be5224b62b3d9ed6eeb23ac01c835b681
   CTMediator: 3f3578b525b3a46a7a2f92a99922ec40363f4269
   HHTransition: 67c1bc632c4838e4eb28f07b9be1b927362ae07d
-  iOSDFULibrary: ae1bcb1cb921e6e3ff551755f6fdff1b77e07e15
   libxlsxwriter: b013eaa467bbf24336b71b6cac15a6fbaf4e613b
   Masonry: 678fab65091a9290e40e2832a55e7ab731aad201
   MJRefresh: ff9e531227924c84ce459338414550a05d2aea78
   MKBaseBleModule: 15aa067c4e408a473e025b1a768ebce00a7e5949
-  MKBaseModuleLibrary: 42c50100661a5b394e396fbffb402350786dbc55
+  MKBaseModuleLibrary: b57331db53cebd9c822ce5881ee84429088dc995
   MKBeaconXCustomUI: 23e048b00d8caa8b3599bbb70bbe933804c4d361
-  MKBeaconXProACTag: dfad40073058c4161168624c195c9a0b442a5e4f
+  MKBeaconXProACTag: f679edfd2c90e9be9f8b9f764f6361d56a827c11
   MKCustomUIModule: 6304b13cf253c678c46bb6e1ec3bd2c3bb0f0a37
   MLInputDodger: 79a0e420a80d0d3bba122bf2639603cc76609ba8
+  NordicDFU: 116a4ec458945889f8e0e71759e03b23c39c3482
   SSZipArchive: fe6a26b2a54d5a0890f2567b5cc6de5caa600aef
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
-  WRNavigationBar: 10bfdf96addf14d640d07c2ef08a029c18d8af10
-  ZIPFoundation: b1f0de4eed33e74a676f76e12559ab6b75990197
+  ZIPFoundation: b8c29ea7ae353b309bc810586181fd073cb3312c
 
 PODFILE CHECKSUM: c6909d5aa84a103b4d3980f3e56413bf7677b5e8
 
