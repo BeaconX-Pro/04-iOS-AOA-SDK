@@ -313,19 +313,40 @@ MKBXACScanDetialCellDelegate>
     [self needRefreshList];
 }
 
-- (void)processBeacon:(MKBXACBaseBeacon *)beacon{
-    //查看数据源中是否已经存在相关设备
+- (void)processBeacon:(MKBXACBaseBeacon *)beacon {
+    // 获取 identifier
     NSString *identy = beacon.peripheral.identifier.UUIDString;
-    NSPredicate *predicate = [NSPredicate predicateWithFormat:@"identifier == %@", identy];
-    NSArray *array = [self.dataList filteredArrayUsingPredicate:predicate];
-    BOOL contain = ValidArray(array);
-    if (contain) {
-        //如果是已经存在了，如果是设备信息帧和TLM帧，直接替换，如果是URL、iBeacon、UID中的一种，则判断数据内容是否和已经存在的信息一致，如果一致，不处理，如果不一致，则直接加入到MKBXACScanBeaconModel的dataArray里面去
-        [MKBXACScanPageAdopter updateInfoCellModel:array[0] beaconData:beacon];
+    
+    __block MKBXACScanInfoCellModel *existModel = nil;
+    
+    // 1. 判断是否是 Quuppa 设备
+    BOOL isQuuppaBeacon = [beacon isKindOfClass:MKBXACQuuppaBeacon.class];
+    NSString *macAddress = isQuuppaBeacon ? ((MKBXACQuuppaBeacon *)beacon).macAddress : @"";
+    
+    for (MKBXACScanInfoCellModel *model in self.dataList) {
+        // 2. 如果是 Quuppa 且当前有 MAC 地址，优先用 MAC 匹配
+        if (isQuuppaBeacon && ValidStr(macAddress)) {
+            if ([model.macAddress isEqualToString:macAddress]) {
+                existModel = model;
+                break;
+            }
+        }
+        
+        // 3. 兜底逻辑（非 Quuppa 或者 MAC 匹配不上时），使用原有的 identifier 匹配
+        if ([model.identifier isEqualToString:identy]) {
+            existModel = model;
+            break;
+        }
+    }
+    
+    // 4. 存在则更新
+    if (existModel) {
+        [MKBXACScanPageAdopter updateInfoCellModel:existModel beaconData:beacon];
         [self needRefreshList];
         return;
     }
-    //不存在，则加入到dataList里面去
+    
+    // 5. 不存在则新增
     MKBXACScanInfoCellModel *deviceModel = [MKBXACScanPageAdopter parseBaseBeaconToInfoModel:beacon];
     [self.dataList addObject:deviceModel];
     [self needRefreshList];

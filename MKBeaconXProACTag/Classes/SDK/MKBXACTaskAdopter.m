@@ -166,6 +166,13 @@
                       @"gravityReference":[content substringWithRange:NSMakeRange(2, 2)],
                       @"motionThreshold":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(4, 2)],
                       };
+    }else if ([cmd isEqualToString:@"29"]) {
+        //读取按键关机
+        operationID = mk_bxa_taskReadTurnOffByButtonStatusOperation;
+        BOOL isOn = [content isEqualToString:@"01"];
+        resultDic = @{
+            @"isOn":@(isOn)
+        };
     }else if ([cmd isEqualToString:@"30"]) {
         //读取触发led提醒状态
         operationID = mk_bxa_taskReadTriggerLEDIndicatorStatusOperation;
@@ -215,6 +222,13 @@
         resultDic = @{
             @"time":time,
         };
+    }else if ([cmd isEqualToString:@"38"]) {
+        //读取按键复位功能
+        operationID = mk_bxa_taskReadResetByButtonStatusOperation;
+        BOOL isOn = [content isEqualToString:@"01"];
+        resultDic = @{
+            @"isOn":@(isOn)
+        };
     }else if ([cmd isEqualToString:@"39"]) {
         //读取传感器类型
         operationID = mk_bxa_taskReadSensorTypeOperation;
@@ -224,6 +238,24 @@
             @"lightSensorType":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(4, 2)],
             @"pirSensorType":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(6, 2)],
             @"tofSensorType":[MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(8, 2)],
+        };
+    }else if ([cmd isEqualToString:@"3f"]) {
+        //读取按键/NFC 使能可连接产测广播
+        operationID = mk_bxa_taskReadNFCButtonTriggerADVStatusOperation;
+        BOOL isOn = [content isEqualToString:@"01"];
+        resultDic = @{
+            @"isOn":@(isOn)
+        };
+    }else if ([cmd isEqualToString:@"41"]) {
+        //读取Quupa的广播通道参数
+        operationID = mk_bxa_taskReadQuuppaAdvModeParamOperation;
+        NSString *slotIndex = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(0, 2)];
+        NSString *advInteravl = [MKBLEBaseSDKAdopter getDecimalStringWithHex:content range:NSMakeRange(2, 4)];
+        NSString *txPower = [MKBXACSDKDataAdopter parseTxPowerWithHex:[content substringWithRange:NSMakeRange(6, 2)]];
+        resultDic = @{
+            @"slotIndex":slotIndex,
+            @"advInteravl":advInteravl,
+            @"txPower":txPower,
         };
     }
     
@@ -245,6 +277,9 @@
     }else if ([cmd isEqualToString:@"28"]) {
         //恢复出厂设置
         operationID = mk_bxa_taskFactoryResetOperation;
+    }else if ([cmd isEqualToString:@"29"]) {
+        //配置按键关机
+        operationID = mk_bxa_taskConfigTurnOffByButtonStatusOperation;
     }else if ([cmd isEqualToString:@"30"]) {
         //配置触发 led 提醒状态
         operationID = mk_bxa_taskConfigTriggerLEDIndicatorStatusOperation;
@@ -257,6 +292,15 @@
     }else if ([cmd isEqualToString:@"37"]) {
         //配置设备省电机制等待时长
         operationID = mk_bxa_taskConfigStaticTriggerTimeOperation;
+    }else if ([cmd isEqualToString:@"38"]) {
+        ///配置按键复位
+        operationID = mk_bxa_taskConfigResetByButtonStatusOperation;
+    }else if ([cmd isEqualToString:@"3f"]) {
+        ///配置按键/NFC 使能可连接产测广播
+        operationID = mk_bxa_taskConfigNFCButtonTriggerADVStatusOperation;
+    }else if ([cmd isEqualToString:@"41"]) {
+        ///配置Quuppa广播模式参数
+        operationID = mk_bxa_taskConfigQuuppaAdvModeParamOperation;
     }
     
     return [self dataParserGetDataSuccess:@{@"success":@(success)} operationID:operationID];

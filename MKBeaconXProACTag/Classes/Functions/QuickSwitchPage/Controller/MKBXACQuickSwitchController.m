@@ -84,6 +84,20 @@ MKBXQuickSwitchCellDelegate>
         [self configTriggerLEDIndicator:isOn];
         return;
     }
+    if (index == 2) {
+        //Turn off Beacon by button
+        [self configTurnOffByButton:isOn];
+        return;
+    }
+    if (index == 3) {
+        //Reset Beacon by button
+        [self configResetOffByButton:isOn];
+        return;
+    }
+    if (index == 4) {
+        //NFC/Button Trigger ADV
+        [self commandForNFCButtonTriggerAdv:isOn];
+    }
 }
 
 #pragma mark - 设置参数部分
@@ -144,6 +158,98 @@ MKBXQuickSwitchCellDelegate>
     }];
 }
 
+#pragma mark - 设置按键开关机
+- (void)configTurnOffByButton:(BOOL)isOn {
+    if (isOn) {
+        [self commandForTurnOffByButton:isOn];
+        return;
+    }
+    @weakify(self);
+    MKAlertViewAction *cancelAction = [[MKAlertViewAction alloc] initWithTitle:@"Cancel" handler:^{
+        @strongify(self);
+        [self.collectionView reloadData];
+    }];
+    
+    MKAlertViewAction *confirmAction = [[MKAlertViewAction alloc] initWithTitle:@"OK" handler:^{
+        @strongify(self);
+        [self commandForTurnOffByButton:isOn];
+    }];
+    NSString *msg = @"If this function is disabled, you cannot power off the Beacon by button.";
+    MKAlertView *alertView = [[MKAlertView alloc] init];
+    [alertView addAction:cancelAction];
+    [alertView addAction:confirmAction];
+    [alertView showAlertWithTitle:@"Warning!" message:msg notificationName:@"mk_bxa_needDismissAlert"];
+}
+
+- (void)commandForTurnOffByButton:(BOOL)isOn{
+    [[MKHudManager share] showHUDWithTitle:@"Setting..." inView:self.view isPenetration:NO];
+    [MKBXACInterface bxa_configTurnOffByButtonStatus:isOn sucBlock:^{
+        [[MKHudManager share] hide];
+        self.dataModel.turnOffByButton = isOn;
+        MKBXQuickSwitchCellModel *cellModel = self.dataList[1];
+        cellModel.isOn = isOn;
+        [self.view showCentralToast:@"Success!"];
+    } failedBlock:^(NSError * _Nonnull error) {
+        [[MKHudManager share] hide];
+        [self.view showCentralToast:error.userInfo[@"errorInfo"]];
+        [self.collectionView reloadData];
+    }];
+}
+
+#pragma mark - 设置按键复位
+- (void)configResetOffByButton:(BOOL)isOn {
+    if (isOn) {
+        [self commandForResetByButton:isOn];
+        return;
+    }
+    @weakify(self);
+    MKAlertViewAction *cancelAction = [[MKAlertViewAction alloc] initWithTitle:@"Cancel" handler:^{
+        @strongify(self);
+        [self.collectionView reloadData];
+    }];
+    
+    MKAlertViewAction *confirmAction = [[MKAlertViewAction alloc] initWithTitle:@"OK" handler:^{
+        @strongify(self);
+        [self commandForResetByButton:isOn];
+    }];
+    NSString *msg = @"If Button reset is disabled, you cannot reset the Beacon by button operation.";
+    MKAlertView *alertView = [[MKAlertView alloc] init];
+    [alertView addAction:cancelAction];
+    [alertView addAction:confirmAction];
+    [alertView showAlertWithTitle:@"Warning!" message:msg notificationName:@"mk_bxa_needDismissAlert"];
+}
+
+- (void)commandForResetByButton:(BOOL)isOn{
+    [[MKHudManager share] showHUDWithTitle:@"Setting..." inView:self.view isPenetration:NO];
+    [MKBXACInterface bxa_configResetByButtonStatus:isOn sucBlock:^{
+        [[MKHudManager share] hide];
+        self.dataModel.resetByButton = isOn;
+        MKBXQuickSwitchCellModel *cellModel = self.dataList[2];
+        cellModel.isOn = isOn;
+        [self.view showCentralToast:@"Success!"];
+    } failedBlock:^(NSError * _Nonnull error) {
+        [[MKHudManager share] hide];
+        [self.view showCentralToast:error.userInfo[@"errorInfo"]];
+        [self.collectionView reloadData];
+    }];
+}
+
+#pragma mark - 设置按键触发产测广播开关
+- (void)commandForNFCButtonTriggerAdv:(BOOL)isOn{
+    [[MKHudManager share] showHUDWithTitle:@"Setting..." inView:self.view isPenetration:NO];
+    [MKBXACInterface bxa_configNFCButtonTriggerADVStatus:isOn sucBlock:^{
+        [[MKHudManager share] hide];
+        self.dataModel.buttonTriggerAdv = isOn;
+        MKBXQuickSwitchCellModel *cellModel = self.dataList[3];
+        cellModel.isOn = isOn;
+        [self.view showCentralToast:@"Success!"];
+    } failedBlock:^(NSError * _Nonnull error) {
+        [[MKHudManager share] hide];
+        [self.view showCentralToast:error.userInfo[@"errorInfo"]];
+        [self.collectionView reloadData];
+    }];
+}
+
 #pragma mark - 读取数据
 - (void)readDataFromDevice {
     [[MKHudManager share] showHUDWithTitle:@"Reading..." inView:self.view isPenetration:NO];
@@ -167,11 +273,33 @@ MKBXQuickSwitchCellDelegate>
     cellModel1.isOn = self.dataModel.passwordVerification;
     [self.dataList addObject:cellModel1];
     
-    MKBXQuickSwitchCellModel *cellModel2 = [[MKBXQuickSwitchCellModel alloc] init];
-    cellModel2.index = 1;
-    cellModel2.titleMsg = @"Trigger LED indicator";
-    cellModel2.isOn = self.dataModel.trigger;
-    [self.dataList addObject:cellModel2];
+    if (![MKBXACConnectManager shared].isQuuppa) {
+        //BXP-A-C
+        MKBXQuickSwitchCellModel *cellModel2 = [[MKBXQuickSwitchCellModel alloc] init];
+        cellModel2.index = 1;
+        cellModel2.titleMsg = @"Trigger LED indicator";
+        cellModel2.isOn = self.dataModel.trigger;
+        [self.dataList addObject:cellModel2];
+    } else {
+        //Quuppa
+        MKBXQuickSwitchCellModel *cellModel2 = [[MKBXQuickSwitchCellModel alloc] init];
+        cellModel2.index = 2;
+        cellModel2.titleMsg = @"Turn off Beacon by button";
+        cellModel2.isOn = self.dataModel.turnOffByButton;
+        [self.dataList addObject:cellModel2];
+        
+        MKBXQuickSwitchCellModel *cellModel3 = [[MKBXQuickSwitchCellModel alloc] init];
+        cellModel3.index = 3;
+        cellModel3.titleMsg = @"Reset Beacon by button";
+        cellModel3.isOn = self.dataModel.resetByButton;
+        [self.dataList addObject:cellModel3];
+        
+        MKBXQuickSwitchCellModel *cellModel4 = [[MKBXQuickSwitchCellModel alloc] init];
+        cellModel4.index = 4;
+        cellModel4.titleMsg = @"NFC/Button Trigger ADV";
+        cellModel4.isOn = self.dataModel.buttonTriggerAdv;
+        [self.dataList addObject:cellModel4];
+    }
         
     [self.collectionView reloadData];
 }

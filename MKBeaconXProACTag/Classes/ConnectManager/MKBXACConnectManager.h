@@ -34,6 +34,9 @@ NS_ASSUME_NONNULL_BEGIN
 /// 0:无红外Tof传感器 1:VL53L3CXV0DH
 @property (nonatomic, assign)NSInteger tofSensorType;
 
+/// 当前连接的设备是不是Quuppa设备
+@property (nonatomic, assign, readonly)BOOL isQuuppa;
+
 + (MKBXACConnectManager *)shared;
 
 /// 连接设备

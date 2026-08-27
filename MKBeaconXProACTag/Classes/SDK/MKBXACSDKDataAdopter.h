@@ -60,6 +60,33 @@ NS_ASSUME_NONNULL_BEGIN
  */
 + (NSInteger)parseAdvInterval:(NSString *)string;
 
+/// 解析Quuppa广播数据中的信道广播间隔
+/// - Parameter string: 7位bit位
+/*
+ 1111110b ->0-> 3ms
+ 1101010b ->1-> 10ms
+ 1100101b ->2-> 20ms
+ 1011110b ->3-> 33ms
+ 1010100b ->4-> 50ms
+ 1001010b ->5-> 100ms
+ 1001001b ->6-> 111ms
+ 1001000b ->7-> 125ms
+ 1000111b ->8-> 142ms
+ 1000110b ->9-> 166ms
+ 1000101b ->10-> 200ms
+ 1000100b ->11-> 250ms
+ 1000011b ->12-> 333ms
+ 1000010b ->13-> 500ms
+ 1000001b ->14-> 1000ms
+ 0000010b ->15-> 2000ms
+ 0000101b ->16-> 5000ms
+ 0001010b ->17-> 10000ms
+ 0010100b ->18-> 20000ms
+ 0100101b ->19-> 50000ms
+ 0101010b ->20-> 100000ms
+ */
++ (NSInteger)parseQuuppaAdvInterval:(NSString *)string;
+
 
 /// 解析广播数据中的电池电量百分比
 /// - Parameter string: 4bit位
@@ -81,6 +108,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// - Parameter hex: 带符号的16进制数据
 + (NSString *)parseTxPowerWithHex:(NSString *)hex;
 
++ (NSString *)parseTxPowerCommandString:(mk_bxa_txPower)txPower;
 
 + (NSString *)parseNormalAdvModeParamCommandString:(id <mk_bxa_normalAdvModeParamProtocol>)protocol;
 

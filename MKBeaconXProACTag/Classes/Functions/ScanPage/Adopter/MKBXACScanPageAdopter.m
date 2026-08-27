@@ -19,6 +19,7 @@
 #import "MKBXACScanDetialCell.h"
 #import "MKBXACScanDeviceInfoCell.h"
 #import "MKBXACScanParamInfoCell.h"
+#import "MKBXACScanQuuppaCell.h"
 
 #import "MKBXACBaseBeacon.h"
 
@@ -112,6 +113,15 @@ static const char *frameTypeKey = "frameTypeKey";
         
         return cellModel;
     }
+    if ([beacon isKindOfClass:MKBXACQuuppaBeacon.class]) {
+        //Quuppa产测广播帧
+        MKBXACQuuppaBeacon *tempModel = (MKBXACQuuppaBeacon *)beacon;
+        
+        MKBXACScanQuuppaCellModel *cellModel = [[MKBXACScanQuuppaCellModel alloc] init];
+        cellModel.devType = tempModel.devType;
+        
+        return cellModel;
+    }
     
     return nil;
 }
@@ -137,6 +147,10 @@ static const char *frameTypeKey = "frameTypeKey";
         //如果是产测
         MKBXACProductionTestBeacon *tempModel = (MKBXACProductionTestBeacon *)beacon;
         deviceModel.battery = [tempModel.voltage stringByAppendingString:@"mV"];
+        deviceModel.macAddress = tempModel.macAddress;
+    }else if (beacon.frameType == MKBXACQuuppaFrameType) {
+        //如果是Quuppa产测
+        MKBXACQuuppaBeacon *tempModel = (MKBXACQuuppaBeacon *)beacon;
         deviceModel.macAddress = tempModel.macAddress;
     }
     NSObject *obj = [self parseBeaconDatas:beacon];
@@ -175,6 +189,10 @@ static const char *frameTypeKey = "frameTypeKey";
         MKBXACProductionTestBeacon *tempModel = (MKBXACProductionTestBeacon *)beacon;
         exsitModel.battery = [tempModel.voltage stringByAppendingString:@"mV"];
         exsitModel.macAddress = tempModel.macAddress;
+    }else if (beacon.frameType == MKBXACQuuppaFrameType) {
+        //如果是Quuppa产测
+        MKBXACQuuppaBeacon *tempModel = (MKBXACQuuppaBeacon *)beacon;
+        exsitModel.macAddress = tempModel.macAddress;
     }
     
     if (exsitModel.advertiseList.count > 0) {
@@ -182,12 +200,17 @@ static const char *frameTypeKey = "frameTypeKey";
         BOOL needRemove = NO;
         if ([exsitBeacon isKindOfClass:MKBXACScanDeviceInfoCellModel.class]) {
             //当前是设备信息帧，
-            if (beacon.frameType == MKBXACProductionTestFrameType) {
+            if (beacon.frameType == MKBXACProductionTestFrameType || beacon.frameType == MKBXACQuuppaFrameType) {
                 needRemove = YES;
             }
         }else if ([exsitBeacon isKindOfClass:MKBXACScanParamInfoCellModel.class]) {
             //当前是产测广播帧
-            if (beacon.frameType == MKBXACParamInfoPositionFrameType || beacon.frameType == MKBXACTriaxialDataFrameType || beacon.frameType == MKBXACUserDataPositionFrameType) {
+            if (beacon.frameType == MKBXACParamInfoPositionFrameType || beacon.frameType == MKBXACTriaxialDataFrameType || beacon.frameType == MKBXACUserDataPositionFrameType || beacon.frameType == MKBXACQuuppaFrameType) {
+                needRemove = YES;
+            }
+        }else if ([exsitBeacon isKindOfClass:MKBXACScanQuuppaCellModel.class]) {
+            //Quuppa产测广播帧
+            if (beacon.frameType == MKBXACParamInfoPositionFrameType || beacon.frameType == MKBXACTriaxialDataFrameType || beacon.frameType == MKBXACUserDataPositionFrameType || beacon.frameType == MKBXACProductionTestFrameType) {
                 needRemove = YES;
             }
         }
@@ -246,6 +269,18 @@ static const char *frameTypeKey = "frameTypeKey";
                 
                 contain = YES;
             }
+        }else if ([model isKindOfClass:MKBXACScanQuuppaCellModel.class]) {
+            //Parameter info
+            if (beacon.frameType == MKBXACQuuppaFrameType) {
+                //Quuppa产测广播帧
+                MKBXACScanQuuppaCellModel *cellModel = (MKBXACScanQuuppaCellModel *)model;
+                
+                MKBXACQuuppaBeacon *beaconModel = (MKBXACQuuppaBeacon *)beacon;
+                
+                cellModel.devType = beaconModel.devType;
+                
+                contain = YES;
+            }
         }
     }
     if (!contain) {
@@ -293,6 +328,12 @@ static const char *frameTypeKey = "frameTypeKey";
         cell.dataModel = dataModel;
         return cell;
     }
+    if ([dataModel isKindOfClass:MKBXACScanQuuppaCellModel.class]){
+        //Quuppa Parameter info
+        MKBXACScanQuuppaCell *cell = [MKBXACScanQuuppaCell initCellWithTableView:tableView];
+        cell.dataModel = dataModel;
+        return cell;
+    }
     
     return [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:@"MKBXACScanPageAdopterIdenty"];
 }
@@ -309,6 +350,10 @@ static const char *frameTypeKey = "frameTypeKey";
     if ([dataModel isKindOfClass:MKBXACScanParamInfoCellModel.class]){
         //Parameter info
         return 95.f;
+    }
+    if ([dataModel isKindOfClass:MKBXACScanQuuppaCellModel.class]) {
+        //Quuppa Parameter info
+        return 55.f;
     }
     
     return 0;
@@ -352,6 +397,9 @@ static const char *frameTypeKey = "frameTypeKey";
     }
     if (channel == 4) {
         return @"2481MHZ";
+    }
+    if (channel == 5) {
+        return @"2402 & 2481MHZ";
     }
     return @"";
 }
@@ -411,6 +459,55 @@ static const char *frameTypeKey = "frameTypeKey";
     if (interval == 12) {
         return @"50000ms";
     }
+    
+    return @"";
+}
+
+/*
+ 0: 3.33ms
+ 1: 10ms
+ 2: 20ms
+ 3: 33.33ms
+ 4: 50ms
+ 5: 100ms
+ 6: 111.11ms
+ 7: 125ms
+ 8: 142.85ms
+ 9: 166.66ms
+ 10: 200ms
+ 11: 250ms
+ 12: 333.33ms
+ 13: 500ms
+ 14: 1000ms
+ 15: 2000ms
+ 16: 5000ms
+ 17: 10000ms
+ 18: 20000ms
+ 19: 50000ms
+ 20: 100000ms
+ */
++ (NSString *)parseQuuppaAdvInterval:(NSInteger)interval {
+    if (interval == 0) return @"3.33ms";
+    if (interval == 1) return @"10ms";
+    if (interval == 2) return @"20ms";
+    if (interval == 3) return @"33.33ms";
+    if (interval == 4) return @"50ms";
+    if (interval == 5) return @"100ms";
+    if (interval == 6) return @"111.11ms";
+    if (interval == 7) return @"125ms";
+    if (interval == 8) return @"142.85ms";
+    if (interval == 9) return @"166.66ms";
+    if (interval == 10) return @"200ms";
+    if (interval == 11) return @"250ms";
+    if (interval == 12) return @"333.33ms";
+    if (interval == 13) return @"500ms";
+    if (interval == 14) return @"1000ms";
+    if (interval == 15) return @"2000ms";
+    if (interval == 16) return @"5000ms";
+    if (interval == 17) return @"10000ms";
+    if (interval == 18) return @"20000ms";
+    if (interval == 19) return @"50000ms";
+    if (interval == 20) return @"100000ms";
     
     return @"";
 }

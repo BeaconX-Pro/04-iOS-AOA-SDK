@@ -22,7 +22,7 @@ NS_ASSUME_NONNULL_BEGIN
  MKBXACTriaxialDataFrameType:                 三轴数据定位包(对应的dataModel是MKBXACScanDeviceInfoCellModel类型)
  MKBXACUserDataPositionFrameType:                 用户数据定位包(对应的dataModel是MKBXACScanDeviceInfoCellModel类型)
  MKBXTProductionTestFrameType:                 产测广播帧(对应的dataModel是MKBXACScanParamInfoCellModel类型)
- 
+ MKBXACQuuppaFrameType: Quuppa产测广播帧(对应的dataModel是MKBXACScanQuuppaCellModel类型)
  如果不是其中的一种，则返回nil
  */
 /// @param beacon 扫描到的beacon数据

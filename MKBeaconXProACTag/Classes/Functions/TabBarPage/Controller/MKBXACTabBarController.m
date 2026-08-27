@@ -15,11 +15,15 @@
 
 #import "MKBLEBaseLogManager.h"
 
+#import "MKBXACConnectManager.h"
+
 #import "MKBXACCentralManager.h"
 
 #import "MKBXACSlotConfigController.h"
 #import "MKBXACSettingController.h"
 #import "MKBXACDeviceInfoController.h"
+
+#import "MKBXACQuuppaSlotConfigController.h"
 
 @interface MKBXACTabBarController ()
 
@@ -164,7 +168,12 @@
 }
 
 - (void)loadSubPages {
-    MKBXACSlotConfigController *slotPage = [[MKBXACSlotConfigController alloc] init];
+    UIViewController *slotPage = nil;
+    if ([MKBXACConnectManager shared].isQuuppa) {
+        slotPage = [[MKBXACQuuppaSlotConfigController alloc] init];
+    } else {
+        slotPage = [[MKBXACSlotConfigController alloc] init];
+    }
     slotPage.tabBarItem.title = @"ADVERTISEMENT";
     slotPage.tabBarItem.image = LOADICON(@"MKBeaconXProACTag", @"MKBXACTabBarController", @"bxa_slotTabBarItemUnselected.png");
     slotPage.tabBarItem.selectedImage = LOADICON(@"MKBeaconXProACTag", @"MKBXACTabBarController", @"bxa_slotTabBarItemSelected.png");

@@ -48,6 +48,14 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)bxa_factoryResetWithSucBlock:(void (^)(void))sucBlock
                          failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// Configure Turn off Beacon by button status.(Only for Quupaa)
+/// @param isOn isOn
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxa_configTurnOffByButtonStatus:(BOOL)isOn
+                               sucBlock:(void (^)(void))sucBlock
+                            failedBlock:(void (^)(NSError *error))failedBlock;
+
 /// Configure the trigger LED indicator light reminder status.
 /// @param isOn isOn
 /// @param sucBlock Success callback
@@ -80,6 +88,33 @@ NS_ASSUME_NONNULL_BEGIN
                            sucBlock:(void (^)(void))sucBlock
                         failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// Configure Reset Beacon by button status.(Only for Quupaa)
+/// @param isOn isOn
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxa_configResetByButtonStatus:(BOOL)isOn
+                             sucBlock:(void (^)(void))sucBlock
+                          failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Configure NFC/Button Trigger ADV status.(Only for Quupaa)
+/// @param isOn isOn
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxa_configNFCButtonTriggerADVStatus:(BOOL)isOn
+                                   sucBlock:(void (^)(void))sucBlock
+                                failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Quuppa Broadcast Mode Parameters.(Only for Quupaa)
+/// @param slotType slotType
+/// @param advInterval 0ms ~ 65535ms.
+/// @param txPower txPower
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxa_configQuuppaAdvModeParam:(mk_bxa_quuppaSlotType)slotType
+                         advInterval:(NSInteger)advInterval
+                             txPower:(mk_bxa_txPower)txPower
+                            sucBlock:(void (^)(void))sucBlock
+                         failedBlock:(void (^)(NSError *error))failedBlock;
 
 #pragma mark - AA07 密码相关
 

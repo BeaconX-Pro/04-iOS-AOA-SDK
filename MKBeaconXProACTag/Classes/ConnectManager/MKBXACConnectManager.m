@@ -20,6 +20,9 @@
 
 @property (nonatomic, strong)dispatch_semaphore_t semaphore;
 
+/// 当前连接的设备是不是Quuppa设备
+@property (nonatomic, assign)BOOL isQuuppa;
+
 @end
 
 @implementation MKBXACConnectManager
@@ -56,6 +59,10 @@
         if (![dic[@"success"] boolValue]) {
             [self operationFailedMsg:dic[@"msg"] completeBlock:failedBlock];
             return ;
+        }
+        if (![self readSoftware]) {
+            [self operationFailedMsg:@"Read Software Error" completeBlock:failedBlock];
+            return;
         }
         if (![self readSensorType]) {
             [self operationFailedMsg:@"Read Sensor Type Error" completeBlock:failedBlock];
@@ -115,6 +122,20 @@
         self.lightSensorType = [returnData[@"result"][@"lightSensorType"] integerValue];
         self.pirSensorType = [returnData[@"result"][@"pirSensorType"] integerValue];
         self.tofSensorType = [returnData[@"result"][@"tofSensorType"] integerValue];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)readSoftware {
+    __block BOOL success = NO;
+    [MKBXACInterface bxa_readSoftwareWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        NSString *software = returnData[@"result"][@"software"];
+        self.isQuuppa = [software isEqualToString:@"BXP-A-QH"];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);

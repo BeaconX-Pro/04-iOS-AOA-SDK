@@ -21,6 +21,7 @@
  010b ->2-> 2426MHZ
  011b ->3-> 2480MHZ
  100b ->4-> 2481MHZ
+ 101b ->5-> 2402 & 2481MHZ(Only for Quuppa)
  */
 + (NSInteger)parseAdvChannel:(NSString *)string {
     if (!MKValidStr(string) || string.length != 3) {
@@ -40,6 +41,9 @@
     }
     if ([string isEqualToString:@"100"]) {
         return 4;
+    }
+    if ([string isEqualToString:@"101"]) {
+        return 5;
     }
     return 0;
 }
@@ -95,23 +99,6 @@
     return 0;
 }
 
-/// 解析广播数据中的信道广播间隔
-/// - Parameter string: 7位bit位
-/*
- 1101010b ->0-> 10ms
- 1100101b ->1-> 20ms
- 1010100b ->2-> 50ms
- 1001010b ->3-> 100ms
- 1000101b ->4-> 200ms
- 1000100b ->5-> 250ms
- 1000010b ->6-> 500ms
- 1000001b ->7-> 1000ms
- 0000010b ->8-> 2000ms
- 0000101b ->9-> 5000ms
- 0001010b ->10-> 10000ms
- 0010100b ->11-> 20000ms
- 0100101b ->12-> 50000ms
- */
 + (NSInteger)parseAdvInterval:(NSString *)string {
     if (!MKValidStr(string) || string.length != 7) {
         return 0;
@@ -155,6 +142,36 @@
     if ([string isEqualToString:@"0100101"]) {
         return 12;
     }
+    return 0;
+}
+
++ (NSInteger)parseQuuppaAdvInterval:(NSString *)string {
+    if (!MKValidStr(string) || string.length != 7) {
+        return 0;
+    }
+    
+    if ([string isEqualToString:@"1111110"]) return 0;      // 3ms
+    if ([string isEqualToString:@"1101010"]) return 1;      // 10ms
+    if ([string isEqualToString:@"1100101"]) return 2;      // 20ms
+    if ([string isEqualToString:@"1011110"]) return 3;      // 33ms
+    if ([string isEqualToString:@"1010100"]) return 4;      // 50ms
+    if ([string isEqualToString:@"1001010"]) return 5;      // 100ms
+    if ([string isEqualToString:@"1001001"]) return 6;      // 111ms
+    if ([string isEqualToString:@"1001000"]) return 7;      // 125ms
+    if ([string isEqualToString:@"1000111"]) return 8;      // 142ms
+    if ([string isEqualToString:@"1000110"]) return 9;      // 166ms
+    if ([string isEqualToString:@"1000101"]) return 10;     // 200ms
+    if ([string isEqualToString:@"1000100"]) return 11;     // 250ms
+    if ([string isEqualToString:@"1000011"]) return 12;     // 333ms
+    if ([string isEqualToString:@"1000010"]) return 13;     // 500ms
+    if ([string isEqualToString:@"1000001"]) return 14;     // 1000ms
+    if ([string isEqualToString:@"0000010"]) return 15;     // 2000ms
+    if ([string isEqualToString:@"0000101"]) return 16;     // 5000ms
+    if ([string isEqualToString:@"0001010"]) return 17;     // 10000ms
+    if ([string isEqualToString:@"0010100"]) return 18;     // 20000ms
+    if ([string isEqualToString:@"0100101"]) return 19;     // 50000ms
+    if ([string isEqualToString:@"0101010"]) return 20;     // 100000ms
+    
     return 0;
 }
 
@@ -281,8 +298,6 @@
     }
 }
 
-
-#pragma mark - private method
 + (NSString *)parseTxPowerCommandString:(mk_bxa_txPower)txPower {
     switch (txPower) {
         case mk_bxa_txPowerNeg40dBm:

@@ -166,7 +166,8 @@
 
 #pragma mark - section0
 - (void)loadSection0Datas {
-    if ([MKBXACConnectManager shared].axisType != 0) {
+    if ([MKBXACConnectManager shared].axisType != 0 && ![MKBXACConnectManager shared].isQuuppa) {
+        //Quuppa没有该选项
         MKNormalTextCellModel *cellModel1 = [[MKNormalTextCellModel alloc] init];
         cellModel1.showRightIcon = YES;
         cellModel1.leftMsg = @"3-axis accelerometer";
@@ -179,6 +180,15 @@
     cellModel2.leftMsg = @"Quick switch";
     cellModel2.methodName = @"pushQuickSwitchPage";
     [self.section0List addObject:cellModel2];
+    
+    if ([MKBXACConnectManager shared].isQuuppa) {
+        //Quuppa新增远程关机选项
+        MKNormalTextCellModel *cellModel3 = [[MKNormalTextCellModel alloc] init];
+        cellModel3.showRightIcon = YES;
+        cellModel3.leftMsg = @"Turn off Beacon";
+        cellModel3.methodName = @"powerOff";
+        [self.section0List addObject:cellModel3];
+    }
 }
 
 - (void)pushAxisAccelerometerPage {
@@ -351,12 +361,15 @@
 
 #pragma mark - section3
 - (void)loadSection3Datas {
-    MKNormalTextCellModel *cellModel = [[MKNormalTextCellModel alloc] init];
-    cellModel.leftMsg = @"Power saving configuration";
-    cellModel.leftMsgTextFont = MKFont(13.f);
-    cellModel.showRightIcon = YES;
-    cellModel.methodName = @"pushPowerConfigPage";
-    [self.section3List addObject:cellModel];
+    if (![MKBXACConnectManager shared].isQuuppa) {
+        //Quuppa没有该选项
+        MKNormalTextCellModel *cellModel = [[MKNormalTextCellModel alloc] init];
+        cellModel.leftMsg = @"Power saving configuration";
+        cellModel.leftMsgTextFont = MKFont(13.f);
+        cellModel.showRightIcon = YES;
+        cellModel.methodName = @"pushPowerConfigPage";
+        [self.section3List addObject:cellModel];
+    }
 }
 
 - (void)pushPowerConfigPage {

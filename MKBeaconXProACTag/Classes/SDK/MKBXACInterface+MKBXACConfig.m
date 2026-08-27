@@ -59,6 +59,16 @@
                    failedBlock:failedBlock];
 }
 
++ (void)bxa_configTurnOffByButtonStatus:(BOOL)isOn
+                               sucBlock:(void (^)(void))sucBlock
+                            failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ea01290101" : @"ea01290100");
+    [self configDataWithTaskID:mk_bxa_taskConfigTurnOffByButtonStatusOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
 + (void)bxa_configTriggerLEDIndicatorStatus:(BOOL)isOn
                                    sucBlock:(void (^)(void))sucBlock
                                 failedBlock:(void (^)(NSError *error))failedBlock {
@@ -112,6 +122,45 @@
                    failedBlock:failedBlock];
 }
 
++ (void)bxa_configResetByButtonStatus:(BOOL)isOn
+                             sucBlock:(void (^)(void))sucBlock
+                          failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ea01380101" : @"ea01380100");
+    [self configDataWithTaskID:mk_bxa_taskConfigResetByButtonStatusOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)bxa_configNFCButtonTriggerADVStatus:(BOOL)isOn
+                                   sucBlock:(void (^)(void))sucBlock
+                                failedBlock:(void (^)(NSError *error))failedBlock {
+    NSString *commandString = (isOn ? @"ea013f0101" : @"ea013f0100");
+    [self configDataWithTaskID:mk_bxa_taskConfigNFCButtonTriggerADVStatusOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
+
++ (void)bxa_configQuuppaAdvModeParam:(mk_bxa_quuppaSlotType)slotType
+                         advInterval:(NSInteger)advInterval
+                             txPower:(mk_bxa_txPower)txPower
+                            sucBlock:(void (^)(void))sucBlock
+                         failedBlock:(void (^)(NSError *error))failedBlock {
+    if (advInterval < 0 || advInterval > 65535) {
+        [MKBLEBaseSDKAdopter operationParamsErrorBlock:failedBlock];
+        return;
+    }
+    NSString *slotString = [MKBLEBaseSDKAdopter fetchHexValue:slotType byteLen:1];
+    NSString *intervalHex = [MKBLEBaseSDKAdopter fetchHexValue:advInterval byteLen:2];
+    NSString *txPowerHex = [MKBXACSDKDataAdopter parseTxPowerCommandString:txPower];
+    NSString *channelString = [MKBLEBaseSDKAdopter fetchHexValue:slotType byteLen:1];
+    NSString *commandString = [NSString stringWithFormat:@"%@%@%@%@%@",@"ea014105",slotString,intervalHex,txPowerHex,channelString];
+    [self configDataWithTaskID:mk_bxa_taskConfigQuuppaAdvModeParamOperation
+                          data:commandString
+                      sucBlock:sucBlock
+                   failedBlock:failedBlock];
+}
 
 
 #pragma mark - AA07 密码相关

@@ -16,6 +16,7 @@ typedef NS_ENUM(NSInteger, MKBXACDataFrameType) {
     MKBXACTriaxialDataFrameType,
     MKBXACUserDataPositionFrameType,
     MKBXACProductionTestFrameType,
+    MKBXACQuuppaFrameType
 };
 
 @class CBPeripheral;
@@ -145,6 +146,7 @@ typedef NS_ENUM(NSInteger, MKBXACDataFrameType) {
  2:2426MHZ
  3:2480MHZ
  4:2481MHZ
+ 5:2402 & 2481MHZ
  */
 @property (nonatomic, assign)NSInteger advChannel;
 
@@ -183,6 +185,20 @@ typedef NS_ENUM(NSInteger, MKBXACDataFrameType) {
 @property (nonatomic, assign)NSInteger txPower;
 
 + (MKBXACProductionTestBeacon *)parseAdvertiseData:(NSString *)advData;
+
+@end
+
+
+
+@interface MKBXACQuuppaBeacon : MKBXACBaseBeacon
+
+/// mV
+@property (nonatomic, copy)NSString *devType;
+
+@property (nonatomic, copy)NSString *macAddress;
+
+
++ (MKBXACQuuppaBeacon *)parseAdvertiseData:(NSString *)advData;
 
 @end
 

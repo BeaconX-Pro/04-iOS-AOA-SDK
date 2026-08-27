@@ -24,29 +24,38 @@
     }
     NSDictionary *productionTestDic = advData[CBAdvertisementDataServiceDataKey];
     if (MKValidDict(productionTestDic)) {
-        //产测广播帧
+        //BXP-A-C产测广播帧
         NSData *data = productionTestDic[[CBUUID UUIDWithString:@"EC01"]];
         NSString *content = [MKBLEBaseSDKAdopter hexStringFromData:data];
         if (MKValidStr(content)) {
             beacon = [MKBXACProductionTestBeacon parseAdvertiseData:content];
         }
-    }
-    NSData *deviceData = advData[CBAdvertisementDataManufacturerDataKey];
-    if (MKValidData(deviceData)) {
-        //广播帧
-        NSString *content = [MKBLEBaseSDKAdopter hexStringFromData:deviceData];
-        NSString *type = [content substringWithRange:NSMakeRange(6, 2)];
-        if ([type isEqualToString:@"10"]) {
-            //参数信息定位包
-            beacon = [MKBXACParamInfoPositionBeacon parseAdvertiseData:[content substringFromIndex:8]];
-        }else if ([type isEqualToString:@"18"]) {
-            //三轴数据定位包
-            beacon = [MKBXACTriaxialDataBeacon parseAdvertiseData:[content substringFromIndex:8]];
-        }else if ([type isEqualToString:@"1c"]) {
-            //用户数据定位包
-            beacon = [MKBXACUserDataPositionBeacon parseAdvertiseData:[content substringFromIndex:8]];
+    } else {
+        NSData *deviceData = advData[CBAdvertisementDataManufacturerDataKey];
+        if (MKValidData(deviceData)) {
+            //广播帧
+            NSString *content = [MKBLEBaseSDKAdopter hexStringFromData:deviceData];
+            
+            if ([[[content substringWithRange:NSMakeRange(0, 4)] uppercaseString] isEqualToString:@"C700"]) {
+                //Quuppa广播帧
+                beacon = [MKBXACQuuppaBeacon parseAdvertiseData:[content substringFromIndex:6]];
+            } else {
+                //BXP-A-C普通广播帧
+                NSString *type = [content substringWithRange:NSMakeRange(6, 2)];
+                if ([type isEqualToString:@"10"]) {
+                    //参数信息定位包
+                    beacon = [MKBXACParamInfoPositionBeacon parseAdvertiseData:[content substringFromIndex:8]];
+                }else if ([type isEqualToString:@"18"]) {
+                    //三轴数据定位包
+                    beacon = [MKBXACTriaxialDataBeacon parseAdvertiseData:[content substringFromIndex:8]];
+                }else if ([type isEqualToString:@"1c"]) {
+                    //用户数据定位包
+                    beacon = [MKBXACUserDataPositionBeacon parseAdvertiseData:[content substringFromIndex:8]];
+                }
+            }
         }
     }
+    
     return beacon;
 }
 
@@ -134,6 +143,39 @@
     beacon.txPower = [MKBXACSDKDataAdopter parseAdvTxPower:[advBinary substringWithRange:NSMakeRange(0, 4)]];
     NSString *frequencyBinary = [MKBLEBaseSDKAdopter binaryByhex:[advData substringWithRange:NSMakeRange(20, 2)]];
     beacon.advInterval = [MKBXACSDKDataAdopter parseAdvInterval:[frequencyBinary substringWithRange:NSMakeRange(1, 7)]];
+    
+    return beacon;
+}
+
+@end
+
+
+
+
+@implementation MKBXACQuuppaBeacon
+
++ (MKBXACQuuppaBeacon *)parseAdvertiseData:(NSString *)advData {
+    
+    MKBXACQuuppaBeacon *beacon = [[MKBXACQuuppaBeacon alloc] init];
+    beacon.frameType = MKBXACQuuppaFrameType;
+    
+    NSInteger index = 0;
+    
+    beacon.devType = [advData substringWithRange:NSMakeRange(index, 2)];
+    index += 2;
+    
+    index += 2;
+    
+    NSString *tempMac = [[advData substringWithRange:NSMakeRange(index, 12)] uppercaseString];
+    NSString *macAddress = [NSString stringWithFormat:@"%@:%@:%@:%@:%@:%@",
+    [tempMac substringWithRange:NSMakeRange(0, 2)],
+    [tempMac substringWithRange:NSMakeRange(2, 2)],
+    [tempMac substringWithRange:NSMakeRange(4, 2)],
+    [tempMac substringWithRange:NSMakeRange(6, 2)],
+    [tempMac substringWithRange:NSMakeRange(8, 2)],
+    [tempMac substringWithRange:NSMakeRange(10, 2)]];
+    beacon.macAddress = macAddress;
+    index += 12;
     
     return beacon;
 }

@@ -14,7 +14,17 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property (nonatomic, assign)BOOL passwordVerification;
 
+/// BXP-A-C
 @property (nonatomic, assign)BOOL trigger;
+
+/// Quuppa
+@property (nonatomic, assign)BOOL turnOffByButton;
+
+/// Quuppa
+@property (nonatomic, assign)BOOL resetByButton;
+
+/// Quuppa
+@property (nonatomic, assign)BOOL buttonTriggerAdv;
 
 - (void)readWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 

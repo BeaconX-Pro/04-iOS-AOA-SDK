@@ -59,7 +59,10 @@ typedef NS_ENUM(NSInteger, mk_bxa_buttonTriggerType) {
     mk_bxa_buttonTriggerType_three,         //Press button three times.
 };
 
-
+typedef NS_ENUM(NSInteger, mk_bxa_quuppaSlotType) {
+    mk_bxa_quuppaSlotType_0,        //AQ1
+    mk_bxa_quuppaSlotType_1,        //AQ2
+};
 
 
 @protocol mk_bxa_normalAdvModeParamProtocol <NSObject>

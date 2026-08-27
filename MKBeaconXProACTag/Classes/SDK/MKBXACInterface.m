@@ -89,6 +89,14 @@
                  failedBlock:failedBlock];
 }
 
++ (void)bxa_readTurnOffByButtonStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                      failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bxa_taskReadTurnOffByButtonStatusOperation
+                     cmdFlag:@"29"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
 + (void)bxa_readTriggerLEDIndicatorStatusWithSucBlock:(void (^)(id returnData))sucBlock
                                           failedBlock:(void (^)(NSError *error))failedBlock {
     [self readDataWithTaskID:mk_bxa_taskReadTriggerLEDIndicatorStatusOperation
@@ -129,12 +137,40 @@
                  failedBlock:failedBlock];
 }
 
++ (void)bxa_readResetByButtonStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                    failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bxa_taskReadResetByButtonStatusOperation
+                     cmdFlag:@"38"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
 + (void)bxa_readSensorTypeWithSucBlock:(void (^)(id returnData))sucBlock
                            failedBlock:(void (^)(NSError *error))failedBlock {
     [self readDataWithTaskID:mk_bxa_taskReadSensorTypeOperation
                      cmdFlag:@"39"
                     sucBlock:sucBlock
                  failedBlock:failedBlock];
+}
+
++ (void)bxa_readNFCButtonTriggerADVStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                          failedBlock:(void (^)(NSError *error))failedBlock {
+    [self readDataWithTaskID:mk_bxa_taskReadNFCButtonTriggerADVStatusOperation
+                     cmdFlag:@"3f"
+                    sucBlock:sucBlock
+                 failedBlock:failedBlock];
+}
+
++ (void)bxa_readQuuppaAdvModeParamWithSlotIndex:(mk_bxa_quuppaSlotType)slotIndex
+                                       sucBlock:(void (^)(id returnData))sucBlock
+                                    failedBlock:(void (^)(NSError *error))failedBlock {
+    
+    NSString *commandString = [@"ea004101" stringByAppendingString:[MKBLEBaseSDKAdopter fetchHexValue:slotIndex byteLen:1]];
+    [centralManager addTaskWithTaskID:mk_bxa_taskReadQuuppaAdvModeParamOperation
+                       characteristic:peripheral.bxa_custom
+                          commandData:commandString
+                         successBlock:sucBlock
+                         failureBlock:failedBlock];
 }
 
 + (void)bxa_readPasswordVerificationWithSucBlock:(void (^)(id returnData))sucBlock

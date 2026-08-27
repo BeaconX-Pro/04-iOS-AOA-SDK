@@ -245,19 +245,19 @@ PODS:
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
-  - MKBeaconXProACTag (0.1.1):
-    - MKBeaconXProACTag/ConnectManager (= 0.1.1)
-    - MKBeaconXProACTag/CTMediator (= 0.1.1)
-    - MKBeaconXProACTag/Functions (= 0.1.1)
-    - MKBeaconXProACTag/SDK (= 0.1.1)
-    - MKBeaconXProACTag/Target (= 0.1.1)
-  - MKBeaconXProACTag/ConnectManager (0.1.1):
+  - MKBeaconXProACTag (0.2.0):
+    - MKBeaconXProACTag/ConnectManager (= 0.2.0)
+    - MKBeaconXProACTag/CTMediator (= 0.2.0)
+    - MKBeaconXProACTag/Functions (= 0.2.0)
+    - MKBeaconXProACTag/SDK (= 0.2.0)
+    - MKBeaconXProACTag/Target (= 0.2.0)
+  - MKBeaconXProACTag/ConnectManager (0.2.0):
     - MKBaseModuleLibrary
     - MKBeaconXProACTag/SDK
-  - MKBeaconXProACTag/CTMediator (0.1.1):
+  - MKBeaconXProACTag/CTMediator (0.2.0):
     - CTMediator
     - MKBaseModuleLibrary
-  - MKBeaconXProACTag/Functions (0.1.1):
+  - MKBeaconXProACTag/Functions (0.2.0):
     - HHTransition
     - MKBaseModuleLibrary
     - MKBeaconXCustomUI
@@ -267,9 +267,9 @@ PODS:
     - MKCustomUIModule
     - MLInputDodger
     - NordicDFU (= 4.16.0)
-  - MKBeaconXProACTag/SDK (0.1.1):
+  - MKBeaconXProACTag/SDK (0.2.0):
     - MKBaseBleModule
-  - MKBeaconXProACTag/Target (0.1.1):
+  - MKBeaconXProACTag/Target (0.2.0):
     - MKBeaconXProACTag/Functions
   - MKCustomUIModule (2.1.10):
     - CircleProgressBar (~> 0.2)
@@ -669,7 +669,7 @@ SPEC CHECKSUMS:
   MKBaseBleModule: 15aa067c4e408a473e025b1a768ebce00a7e5949
   MKBaseModuleLibrary: b57331db53cebd9c822ce5881ee84429088dc995
   MKBeaconXCustomUI: 23e048b00d8caa8b3599bbb70bbe933804c4d361
-  MKBeaconXProACTag: f679edfd2c90e9be9f8b9f764f6361d56a827c11
+  MKBeaconXProACTag: 0a7fd3a4b1996009ee8cc65441a3307a9b5ed54f
   MKCustomUIModule: 6304b13cf253c678c46bb6e1ec3bd2c3bb0f0a37
   MLInputDodger: 79a0e420a80d0d3bba122bf2639603cc76609ba8
   NordicDFU: 116a4ec458945889f8e0e71759e03b23c39c3482
@@ -677,6 +677,6 @@ SPEC CHECKSUMS:
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
   ZIPFoundation: b8c29ea7ae353b309bc810586181fd073cb3312c
 
-PODFILE CHECKSUM: c6909d5aa84a103b4d3980f3e56413bf7677b5e8
+PODFILE CHECKSUM: d79ad4d927a291c6dc2d67354ebbfd6a05c0b3e1
 
 COCOAPODS: 1.16.2

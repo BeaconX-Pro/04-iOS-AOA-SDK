@@ -26,13 +26,31 @@
 
 - (void)readWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
-        if (![self readTriggerLEDIndicator]) {
-            [self operationFailedBlockWithMsg:@"Read Trigger LED indicator Error" block:failedBlock];
-            return;
-        }
         if (![self readPasswordVerification]) {
             [self operationFailedBlockWithMsg:@"Read Password verification Error" block:failedBlock];
             return;
+        }
+        
+        if ([MKBXACConnectManager shared].isQuuppa) {
+            //Quupa
+            if (![self readTurnOffByButton]) {
+                [self operationFailedBlockWithMsg:@"Read Turn Off By Button Error" block:failedBlock];
+                return;
+            }
+            if (![self readResetByButton]) {
+                [self operationFailedBlockWithMsg:@"Read Reset By Button Error" block:failedBlock];
+                return;
+            }
+            if (![self readNFCButtonTriggerADV]) {
+                [self operationFailedBlockWithMsg:@"Read NFC/Button Trigger ADV Error" block:failedBlock];
+                return;
+            }
+        } else {
+            //BXP-A-C
+            if (![self readTriggerLEDIndicator]) {
+                [self operationFailedBlockWithMsg:@"Read Trigger LED indicator Error" block:failedBlock];
+                return;
+            }
         }
         
         moko_dispatch_main_safe(^{
@@ -63,6 +81,45 @@
     [MKBXACInterface bxa_readPasswordVerificationWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
         self.passwordVerification = [returnData[@"result"][@"isOn"] boolValue];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)readTurnOffByButton {
+    __block BOOL success = NO;
+    [MKBXACInterface bxa_readTurnOffByButtonStatusWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.turnOffByButton = [returnData[@"result"][@"isOn"] boolValue];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)readResetByButton {
+    __block BOOL success = NO;
+    [MKBXACInterface bxa_readResetByButtonStatusWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.resetByButton = [returnData[@"result"][@"isOn"] boolValue];
+        dispatch_semaphore_signal(self.semaphore);
+    } failedBlock:^(NSError * _Nonnull error) {
+        dispatch_semaphore_signal(self.semaphore);
+    }];
+    dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
+    return success;
+}
+
+- (BOOL)readNFCButtonTriggerADV {
+    __block BOOL success = NO;
+    [MKBXACInterface bxa_readNFCButtonTriggerADVStatusWithSucBlock:^(id  _Nonnull returnData) {
+        success = YES;
+        self.buttonTriggerAdv = [returnData[@"result"][@"isOn"] boolValue];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);

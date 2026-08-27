@@ -8,6 +8,8 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKBXACSDKNormalDefines.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
 @interface MKBXACInterface : NSObject
@@ -84,6 +86,18 @@ NS_ASSUME_NONNULL_BEGIN
  */
 + (void)bxa_readThreeAxisDataParamsWithSucBlock:(void (^)(id returnData))sucBlock
                                     failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Read Turn off Beacon by button status.(Only for Quupaa)
+/*
+ @{
+    @"isOn":@(YES)
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxa_readTurnOffByButtonStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                      failedBlock:(void (^)(NSError *error))failedBlock;
+
 
 /// Read the trigger LED indicator light reminder status.
 /*
@@ -184,6 +198,17 @@ NS_ASSUME_NONNULL_BEGIN
 + (void)bxa_readStaticTriggerTimeWithSucBlock:(void (^)(id returnData))sucBlock
                                   failedBlock:(void (^)(NSError *error))failedBlock;
 
+/// Read Reset Beacon by button status.(Only for Quupaa)
+/*
+ @{
+    @"isOn":@(YES)
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxa_readResetByButtonStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                    failedBlock:(void (^)(NSError *error))failedBlock;
+
 /// Read device sensor type.
 /*
  @{
@@ -198,6 +223,45 @@ NS_ASSUME_NONNULL_BEGIN
 /// @param failedBlock Failure callback
 + (void)bxa_readSensorTypeWithSucBlock:(void (^)(id returnData))sucBlock
                            failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Read NFC/Button Trigger ADV status.(Only for Quupaa)
+/*
+ @{
+    @"isOn":@(YES)
+ }
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxa_readNFCButtonTriggerADVStatusWithSucBlock:(void (^)(id returnData))sucBlock
+                                          failedBlock:(void (^)(NSError *error))failedBlock;
+
+/// Quuppa Broadcast Mode Parameters.(Only for Quupaa)
+/*
+ @{
+     @"slotIndex":@"0",         //Slot index
+     @"advInteravl":@"500",     //Device advertising interval.Unit:ms
+     @"txPower":@"0",           //Device broadcast power.
+ };
+ slotIndex:
+ 0: AQ1
+ 1: AQ2
+ txPower:
+ 0-> -40dBm
+ 1-> -30dBm
+ 2-> -20dBm
+ 3-> -16dBm
+ 4-> -12dBm
+ 5-> -8dBm
+ 6-> -4dBm
+ 7-> 0dBm
+ 8-> 3dBm
+ 9-> 4dBm
+ */
+/// @param sucBlock Success callback
+/// @param failedBlock Failure callback
++ (void)bxa_readQuuppaAdvModeParamWithSlotIndex:(mk_bxa_quuppaSlotType)slotIndex
+                                       sucBlock:(void (^)(id returnData))sucBlock
+                                    failedBlock:(void (^)(NSError *error))failedBlock;
 
 
 #pragma mark - AA07 密码相关

@@ -93,21 +93,18 @@ static dispatch_once_t onceToken;
                                 advertisementData:(NSDictionary<NSString *,id> *)advertisementData
                                              RSSI:(NSNumber *)RSSI {
     dispatch_async(dispatch_get_global_queue(0, 0), ^{
-        if ([RSSI integerValue] > -50) {
-            NSLog(@"%@",advertisementData);
-            MKBXACBaseBeacon *deviceBeacon = [MKBXACBaseBeacon parseAdvData:advertisementData];
-            if (deviceBeacon.frameType == MKBXACUnknowFrameType) {
-                return;
-            }
-            deviceBeacon.identifier = peripheral.identifier.UUIDString;
-            deviceBeacon.rssi = RSSI;
-            deviceBeacon.peripheral = peripheral;
-            deviceBeacon.connectEnable = [advertisementData[CBAdvertisementDataIsConnectable] boolValue];
-            if ([self.delegate respondsToSelector:@selector(mk_bxa_receiveBeacon:)]) {
-                dispatch_async(dispatch_get_main_queue(), ^{
-                    [self.delegate mk_bxa_receiveBeacon:deviceBeacon];
-                });
-            }
+        MKBXACBaseBeacon *deviceBeacon = [MKBXACBaseBeacon parseAdvData:advertisementData];
+        if (deviceBeacon.frameType == MKBXACUnknowFrameType) {
+            return;
+        }
+        deviceBeacon.identifier = peripheral.identifier.UUIDString;
+        deviceBeacon.rssi = RSSI;
+        deviceBeacon.peripheral = peripheral;
+        deviceBeacon.connectEnable = [advertisementData[CBAdvertisementDataIsConnectable] boolValue];
+        if ([self.delegate respondsToSelector:@selector(mk_bxa_receiveBeacon:)]) {
+            dispatch_async(dispatch_get_main_queue(), ^{
+                [self.delegate mk_bxa_receiveBeacon:deviceBeacon];
+            });
         }
     });
 }
@@ -205,8 +202,9 @@ static dispatch_once_t onceToken;
 }
 
 - (void)startScan {
+    NSDictionary *scanOptions = @{ CBCentralManagerScanOptionAllowDuplicatesKey : @YES };
     [[MKBLEBaseCentralManager shared] scanForPeripheralsWithServices:nil
-                                                             options:nil];
+                                                             options:scanOptions];
 }
 
 - (void)stopScan {
