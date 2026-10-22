@@ -6,7 +6,7 @@
 //  Copyright © 2023 MOKO. All rights reserved.
 //
 
-#import <CTMediator/CTMediator.h>
+#import "CTMediator.h"
 
 NS_ASSUME_NONNULL_BEGIN
 

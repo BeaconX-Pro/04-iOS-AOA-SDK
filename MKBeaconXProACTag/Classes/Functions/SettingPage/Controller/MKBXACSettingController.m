@@ -27,7 +27,8 @@
 #import "MKBXACAccelerationController.h"
 #import "MKBXACPowerConfigController.h"
 #import "MKBXACQuickSwitchController.h"
-#import "MKBXACUpdateController.h"
+
+@class MKBXACUpdateController;
 
 #import "MKBXACSettingModel.h"
 
@@ -355,7 +356,8 @@
 }
 
 - (void)pushDFUPage {
-    MKBXACUpdateController *vc = [[MKBXACUpdateController alloc] init];
+    Class updateCls = NSClassFromString(@"MKBXACUpdateController");
+    UIViewController *vc = [[updateCls alloc] init];
     [self.navigationController pushViewController:vc animated:YES];
 }
 
