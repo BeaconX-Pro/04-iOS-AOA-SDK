@@ -36,7 +36,6 @@ let package = Package(
             ],
             sources: ["Classes"],
             resources: [.process("Assets")],
-            publicHeadersPath: "Classes/PublicHeaders",
             cSettings: [
                 .headerSearchPath("Classes"),
                 .headerSearchPath("Classes/ConnectManager"),

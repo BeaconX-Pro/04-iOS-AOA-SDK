@@ -1,1 +1,0 @@
-../Functions/PowerConfigPage/Model/MKBXACPowerConfigModel.h

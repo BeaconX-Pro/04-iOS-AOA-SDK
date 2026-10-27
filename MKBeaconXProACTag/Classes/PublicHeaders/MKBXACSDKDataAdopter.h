@@ -1,1 +1,0 @@
-../SDK/MKBXACSDKDataAdopter.h
